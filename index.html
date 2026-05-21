@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumani Packaging | Custom Packaging Solutions</title>
+    <meta name="description" content="Custom packaging solutions, fast delivery, low MOQ, and premium print quality.">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,15 90,35 90,75 50,95 10,75 10,35' fill='%23050505' stroke='%23FF7A00' stroke-width='8' stroke-linejoin='round'/%3E%3Cpath d='M50,55 L50,95 M50,55 L10,35 M50,55 L90,35' fill='none' stroke='%23FF7A00' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF7A00',
+                            card: '#1A1A1A',
+                            black: '#000000',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass-effect {
+                @apply bg-black/80 backdrop-blur-md border-b border-white/10;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(255,122,0,0.15)] hover:border-brand-orange border border-white/5;
+            }
+            .section-padding {
+                @apply py-24;
+            }
+        }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        @keyframes slideUp {
+            0% { transform: translateY(100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .splash-hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.05);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1A1A1A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF7A00;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-orange selection:text-black overflow-x-hidden">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="fixed inset-0 z-[9999] bg-[#050505] flex items-center justify-center overflow-hidden transition-colors duration-[1.5s] ease-[cubic-bezier(0.87,0,0.13,1)]">
+        
+        <!-- Warp Tunnel Camera -->
+        <div id="splash-camera" class="relative flex items-center justify-center w-full h-full transition-all duration-[1.5s] ease-[cubic-bezier(0.7,0,0.1,1)]">
+            
+            <!-- Concentric Packaging Hexagons -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-60">
+                <svg viewBox="0 0 200 200" class="absolute w-[200px] h-[200px] text-brand-orange animate-[spin_8s_linear_infinite]">
+                    <polygon points="100,10 190,50 190,150 100,190 10,150 10,50" fill="none" stroke="currentColor" stroke-width="0.5" />
+                </svg>
+                <svg viewBox="0 0 200 200" class="absolute w-[400px] h-[400px] text-white/20 animate-[spin_12s_linear_infinite_reverse]">
+                    <polygon points="100,10 190,50 190,150 100,190 10,150 10,50" fill="none" stroke="currentColor" stroke-width="1" />
+                </svg>
+                <svg viewBox="0 0 200 200" class="absolute w-[700px] h-[700px] text-brand-orange/40 animate-[spin_16s_linear_infinite]">
+                    <polygon points="100,10 190,50 190,150 100,190 10,150 10,50" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <svg viewBox="0 0 200 200" class="absolute w-[1100px] h-[1100px] text-white/10 animate-[spin_20s_linear_infinite_reverse]">
+                    <polygon points="100,10 190,50 190,150 100,190 10,150 10,50" fill="none" stroke="currentColor" stroke-width="2" />
+                </svg>
+                 <svg viewBox="0 0 200 200" class="absolute w-[1600px] h-[1600px] text-brand-orange/10 animate-[spin_24s_linear_infinite]">
+                    <polygon points="100,10 190,50 190,150 100,190 10,150 10,50" fill="none" stroke="currentColor" stroke-width="3" />
+                </svg>
+            </div>
+
+            <!-- Brand Core -->
+            <div id="splash-core" class="relative z-10 flex flex-col items-center transition-all duration-[1s] ease-[cubic-bezier(0.7,0,0.1,1)]">
+                <!-- Giant Text -->
+                <div class="relative">
+                    <h1 class="text-5xl md:text-7xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 tracking-tighter uppercase relative z-10 drop-shadow-2xl">
+                        JUMANI
+                    </h1>
+                    <!-- Core Glow -->
+                    <div class="absolute inset-0 bg-brand-orange blur-[80px] opacity-50 animate-pulse"></div>
+                </div>
+                
+                <!-- Tagline -->
+                <div class="flex items-center gap-6 mt-6">
+                    <div class="w-16 h-[1px] bg-gradient-to-r from-transparent to-brand-orange"></div>
+                    <p class="text-white text-xs tracking-[1em] uppercase font-bold text-shadow-sm">
+                        Dimensions
+                    </p>
+                    <div class="w-16 h-[1px] bg-gradient-to-l from-transparent to-brand-orange"></div>
+                </div>
+            </div>
+            
+        </div>
+
+        <style>
+            #splash-core { animation: floatIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+            @keyframes floatIn {
+                0% { transform: scale(0.8) translateY(20px); opacity: 0; filter: blur(10px); }
+                100% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0); }
+            }
+            .splash-hidden { pointer-events: none; background-color: transparent !important; }
+            .splash-hidden #splash-camera { transform: scale(30) rotate(15deg); opacity: 0; }
+            .splash-hidden #splash-core { transform: scale(0) rotate(-45deg); opacity: 0; }
+        </style>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923219207814" target="_blank" class="fixed bottom-6 right-6 z-[100] bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl transition-transform hover:scale-110 flex items-center justify-center group">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.964 9.964 0 001.333 4.976L1.87 22.115l5.311-1.382a9.982 9.982 0 004.83 1.246h.005c5.505 0 9.988-4.478 9.989-9.984 0-2.669-1.037-5.176-2.923-7.066A9.94 9.94 0 0012.012 2zm5.352 14.33c-.22.616-1.272 1.184-1.782 1.247-.468.058-1.077.16-3.415-.81-2.825-1.171-4.636-4.045-4.776-4.233-.14-.188-1.142-1.52-1.142-2.898 0-1.378.718-2.056.974-2.336.255-.28.553-.35.736-.35.184 0 .368.002.529.009.167.008.39-.065.611.471.229.553.774 1.889.843 2.03.069.14.115.304.023.49-.092.187-.138.304-.276.468-.138.163-.292.348-.415.467-.138.14-.286.294-.127.568.16.273.711 1.174 1.53 1.902 1.058.94 1.942 1.233 2.24 1.373.299.14.473.116.65-.081.177-.198.761-.885.966-1.189.205-.304.409-.253.684-.15.275.102 1.745.823 2.044.974.299.151.498.227.571.353.073.127.073.738-.147 1.354z"/></svg>
+        <span class="absolute right-full mr-4 bg-brand-card text-white text-sm px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10">Chat with us!</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-extrabold tracking-tighter">
+                        JUMANI<span class="text-brand-orange">.</span>
+                    </a>
+                </div>
+                <div class="hidden lg:block">
+                    <div class="ml-10 flex items-center space-x-6">
+                        <a href="#products" class="hover:text-brand-orange transition-colors px-3 py-2 text-sm font-medium">Products</a>
+                        <a href="#why-us" class="hover:text-brand-orange transition-colors px-3 py-2 text-sm font-medium">Why Us</a>
+                        <a href="#process" class="hover:text-brand-orange transition-colors px-3 py-2 text-sm font-medium">Process</a>
+                        <a href="#portfolio" class="hover:text-brand-orange transition-colors px-3 py-2 text-sm font-medium">Portfolio</a>
+                        <a href="#quote" class="bg-brand-orange text-black hover:bg-orange-600 transition-colors px-6 py-2.5 rounded-full text-sm font-bold ml-4">Get Quote</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-brand-orange focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#050505] border-b border-white/10 absolute w-full left-0 top-full shadow-2xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#products" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:text-brand-orange hover:bg-white/5 transition-colors mobile-link">Products</a>
+                <a href="#why-us" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:text-brand-orange hover:bg-white/5 transition-colors mobile-link">Why Us</a>
+                <a href="#process" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:text-brand-orange hover:bg-white/5 transition-colors mobile-link">Process</a>
+                <a href="#portfolio" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:text-brand-orange hover:bg-white/5 transition-colors mobile-link">Portfolio</a>
+                <a href="#quote" class="block mt-4 text-center bg-brand-orange text-black hover:bg-orange-600 transition-colors px-6 py-3 rounded-lg text-base font-bold mobile-link">Get Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden border-b border-white/5">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-orange/20 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left opacity-0 animate-fade-in-up">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                        Custom Packaging Solutions for Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-yellow-500">Brand</span>
+                    </h1>
+                    <p class="text-xl sm:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto lg:mx-0 font-light border-l-4 border-brand-orange pl-4">
+                        Fast delivery, low MOQ, premium print quality.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#quote" class="px-8 py-4 rounded-full bg-brand-orange text-black font-bold text-lg hover:bg-orange-600 transition-all shadow-[0_0_20px_rgba(255,122,0,0.3)] hover:shadow-[0_0_30px_rgba(255,122,0,0.5)] text-center">
+                            Get Free Quote
+                        </a>
+                        <a href="https://wa.me/923219207814?text=Hello,%20I%20would%20like%20to%20request%20a%20packaging%20sample." target="_blank" class="px-8 py-4 rounded-full bg-transparent border border-white/20 text-white font-bold text-lg hover:bg-white/5 transition-all text-center">
+                            Request a Sample
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 mt-16 lg:mt-0 relative opacity-0 animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                        <!-- Best Product Photo / 3D Render -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+                        <img src="./assets/jumani_boxes.jpg" alt="Custom Packaging Solutions" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products / Categories -->
+    <section id="products" class="section-padding bg-black relative border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Our <span class="text-brand-orange">Products</span></h2>
+                <p class="text-gray-400 text-lg">Engineered for protection, designed for unboxing perfection.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Product 1 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden card-hover group cursor-pointer">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-brand-orange/20 mix-blend-overlay group-hover:bg-transparent transition-colors z-10"></div>
+                        <img src="./assets/hero_image.png" alt="Corrugated Boxes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Corrugated Boxes</h3>
+                        <p class="text-gray-400 text-sm">Heavy-duty protection for shipping and bulk transport.</p>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden card-hover group cursor-pointer">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-brand-orange/20 mix-blend-overlay group-hover:bg-transparent transition-colors z-10"></div>
+                        <img src="./assets/mailer_box.png" alt="Mailer Boxes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mailer Boxes</h3>
+                        <p class="text-gray-400 text-sm">Premium unboxing experience for e-commerce brands.</p>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden card-hover group cursor-pointer">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-brand-orange/20 mix-blend-overlay group-hover:bg-transparent transition-colors z-10"></div>
+                        <img src="./assets/die cut carton.png" alt="Die Cut Cartons" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Die Cut Cartons</h3>
+                        <p class="text-gray-400 text-sm">Custom shapes and inserts engineered to fit perfectly.</p>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden card-hover group cursor-pointer">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-brand-orange/20 mix-blend-overlay group-hover:bg-transparent transition-colors z-10"></div>
+                        <img src="./assets/food_box.jpg" alt="Food Packaging" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Food Packaging</h3>
+                        <p class="text-gray-400 text-sm">Food-safe, grease-resistant custom cartons for FMCG.</p>
+                    </div>
+                </div>
+                <!-- Product 5 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden card-hover group cursor-pointer lg:col-span-2">
+                    <div class="h-48 overflow-hidden relative">
+                         <div class="absolute inset-0 bg-brand-orange/20 mix-blend-overlay group-hover:bg-transparent transition-colors z-10"></div>
+                         <img src="./assets/jumani_boxes.jpg" alt="Custom Printed Boxes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 grayscale group-hover:grayscale-0" style="object-position: center 30%;">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Custom Printed Boxes</h3>
+                        <p class="text-gray-400 text-sm">Vibrant CMYK & UV printing to make your brand stand out on the shelves.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="section-padding bg-[#0a0a0a] relative border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Why Choose <span class="text-brand-orange">Us</span>?</h2>
+                <p class="text-gray-400 text-lg">We build trust through quality, speed, and exceptional service.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Point 1 -->
+                <div class="bg-black p-8 rounded-2xl border border-white/10 hover:border-brand-orange transition-colors">
+                    <div class="text-brand-orange mb-4"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg></div>
+                    <h4 class="text-xl font-bold mb-2">Custom Sizes</h4>
+                    <p class="text-gray-400 text-sm">Any size you need. We engineer boxes that fit your products perfectly.</p>
+                </div>
+                <!-- Point 2 -->
+                <div class="bg-black p-8 rounded-2xl border border-white/10 hover:border-brand-orange transition-colors">
+                    <div class="text-brand-orange mb-4"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                    <h4 class="text-xl font-bold mb-2">Fast Turnaround</h4>
+                    <p class="text-gray-400 text-sm">Industry-leading 5–7 day delivery times to keep your supply chain moving.</p>
+                </div>
+                <!-- Point 3 -->
+                <div class="bg-black p-8 rounded-2xl border border-white/10 hover:border-brand-orange transition-colors">
+                    <div class="text-brand-orange mb-4"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg></div>
+                    <h4 class="text-xl font-bold mb-2">Low MOQ</h4>
+                    <p class="text-gray-400 text-sm">Small orders accepted. Perfect for startups and limited edition runs.</p>
+                </div>
+                <!-- Point 4 -->
+                <div class="bg-black p-8 rounded-2xl border border-white/10 hover:border-brand-orange transition-colors">
+                    <div class="text-brand-orange mb-4"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg></div>
+                    <h4 class="text-xl font-bold mb-2">Premium Printing</h4>
+                    <p class="text-gray-400 text-sm">High-fidelity CMYK, UV coating, and premium Lamination available.</p>
+                </div>
+                <!-- Point 5 -->
+                <div class="bg-black p-8 rounded-2xl border border-white/10 hover:border-brand-orange transition-colors">
+                    <div class="text-brand-orange mb-4"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg></div>
+                    <h4 class="text-xl font-bold mb-2">Free Die Cutting</h4>
+                    <p class="text-gray-400 text-sm">No hidden fees. Your first die-cut setup is completely free on us.</p>
+                </div>
+                <!-- Point 6 -->
+                <div class="bg-black p-8 rounded-2xl border border-white/10 hover:border-brand-orange transition-colors">
+                    <div class="text-brand-orange mb-4"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                    <h4 class="text-xl font-bold mb-2">Nationwide Delivery</h4>
+                    <p class="text-gray-400 text-sm">Reliable logistics ensuring your packaging arrives wherever you are.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works / Process -->
+    <section id="process" class="section-padding bg-black relative border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">How It <span class="text-brand-orange">Works</span></h2>
+                <p class="text-gray-400 text-lg">A simple, streamlined process to get your packaging fast.</p>
+            </div>
+
+            <div class="relative">
+                <!-- Connecting Line -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-white/10 -translate-y-1/2 z-0"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto bg-brand-card border-2 border-brand-orange rounded-full flex items-center justify-center text-2xl font-bold text-brand-orange mb-4 shadow-[0_0_15px_rgba(255,122,0,0.3)]">1</div>
+                        <h4 class="text-xl font-bold mb-2">Share Details</h4>
+                        <p class="text-gray-400 text-sm">Tell us your box size, design, and requirements.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto bg-brand-card border-2 border-white/20 rounded-full flex items-center justify-center text-2xl font-bold text-white mb-4 hover:border-brand-orange transition-colors">2</div>
+                        <h4 class="text-xl font-bold mb-2">Quote & Sample</h4>
+                        <p class="text-gray-400 text-sm">Get a fast estimate and request a physical sample.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto bg-brand-card border-2 border-white/20 rounded-full flex items-center justify-center text-2xl font-bold text-white mb-4 hover:border-brand-orange transition-colors">3</div>
+                        <h4 class="text-xl font-bold mb-2">Approve & Produce</h4>
+                        <p class="text-gray-400 text-sm">Approve the proof, and we begin mass production.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto bg-brand-card border-2 border-white/20 rounded-full flex items-center justify-center text-2xl font-bold text-white mb-4 hover:border-brand-orange transition-colors">4</div>
+                        <h4 class="text-xl font-bold mb-2">Door Delivery</h4>
+                        <p class="text-gray-400 text-sm">Your premium packaging is delivered to your door.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Work Done -->
+    <section id="portfolio" class="section-padding bg-[#0a0a0a] border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">Our <span class="text-brand-orange">Portfolio</span></h2>
+                    <p class="text-gray-400 text-lg">Real work. Real clients. Exceptional quality.</p>
+                </div>
+                <a href="gallery.html" class="text-brand-orange hover:text-white transition-colors mt-4 md:mt-0 font-medium">View Full Gallery &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-brand-card rounded-xl overflow-hidden h-64 relative group">
+                    <img src="./assets/jumani_boxes.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110" alt="Portfolio Item 1">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                        <span class="text-white font-bold bg-brand-orange px-4 py-1 rounded">E-commerce</span>
+                    </div>
+                </div>
+                <div class="bg-brand-card rounded-xl overflow-hidden h-64 relative group">
+                    <img src="./assets/mailer_box.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110" alt="Portfolio Item 2">
+                     <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                        <span class="text-white font-bold bg-brand-orange px-4 py-1 rounded">Retail Box</span>
+                    </div>
+                </div>
+                <div class="bg-brand-card rounded-xl overflow-hidden h-64 relative group md:col-span-2">
+                    <img src="./assets/die cut carton.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110" alt="Portfolio Item 3">
+                     <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                        <span class="text-white font-bold bg-brand-orange px-4 py-1 rounded">Custom Mailer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries We Serve -->
+    <section class="py-16 bg-black border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-xl text-gray-400 mb-8 uppercase tracking-widest font-semibold">Industries We Serve</h3>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-70">
+                <div class="flex flex-col items-center hover:text-brand-orange transition-colors cursor-pointer group">
+                    <svg class="w-10 h-10 mb-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <span class="text-sm">E-commerce</span>
+                </div>
+                <div class="flex flex-col items-center hover:text-brand-orange transition-colors cursor-pointer group">
+                    <svg class="w-10 h-10 mb-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span class="text-sm">Retail</span>
+                </div>
+                <div class="flex flex-col items-center hover:text-brand-orange transition-colors cursor-pointer group">
+                    <svg class="w-10 h-10 mb-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z"></path></svg>
+                    <span class="text-sm">Food</span>
+                </div>
+                <div class="flex flex-col items-center hover:text-brand-orange transition-colors cursor-pointer group">
+                    <svg class="w-10 h-10 mb-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    <span class="text-sm">Electronics</span>
+                </div>
+                <div class="flex flex-col items-center hover:text-brand-orange transition-colors cursor-pointer group">
+                    <svg class="w-10 h-10 mb-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+                    <span class="text-sm">Cosmetics</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding bg-[#0a0a0a] border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Client <span class="text-brand-orange">Reviews</span></h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-brand-card p-8 rounded-2xl border border-white/5 relative">
+                    <div class="text-brand-orange mb-4 text-4xl">"</div>
+                    <p class="text-gray-300 mb-6 italic">Great quality, delivered on time. The custom printing really made our new product line pop on the shelves. Highly recommended!</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-700 rounded-full mr-3"></div>
+                        <div>
+                            <h5 class="font-bold">Sarah Jenkins</h5>
+                            <p class="text-xs text-gray-500">CEO, FreshFoods</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-brand-card p-8 rounded-2xl border border-white/5 relative">
+                    <div class="text-brand-orange mb-4 text-4xl">"</div>
+                    <p class="text-gray-300 mb-6 italic">We needed a low MOQ for our startup's first launch and Jumani delivered beyond expectations. The die-cut inserts were perfect.</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-700 rounded-full mr-3"></div>
+                        <div>
+                            <h5 class="font-bold">David Chen</h5>
+                            <p class="text-xs text-gray-500">Founder, TechGadgets</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-brand-card p-8 rounded-2xl border border-white/5 relative hidden lg:block">
+                    <div class="text-brand-orange mb-4 text-4xl">"</div>
+                    <p class="text-gray-300 mb-6 italic">Their 5-day turnaround saved our holiday campaign. The mailer boxes are incredibly sturdy and the UV coating looks premium.</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-700 rounded-full mr-3"></div>
+                        <div>
+                            <h5 class="font-bold">Emma Roberts</h5>
+                            <p class="text-xs text-gray-500">Marketing, GlamourCo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Calculator / Contact Form -->
+    <section id="quote" class="section-padding bg-black relative">
+        <div class="absolute inset-0 bg-brand-orange/5"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-brand-card rounded-3xl p-8 md:p-12 border border-brand-orange/20 shadow-2xl lg:flex gap-12 items-center">
+                
+                <div class="lg:w-1/2 mb-10 lg:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Get a <span class="text-brand-orange">Free Quote</span></h2>
+                    <p class="text-gray-400 mb-8">Fill out the details below and our packaging experts will get back to you with a custom estimate within 24 hours.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center text-gray-300">
+                            <svg class="w-5 h-5 text-brand-orange mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            Call Us: +92 303256790
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <svg class="w-5 h-5 text-brand-orange mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            Email: faizanjumani91@gmail.com
+                        </div>
+                        <div class="flex items-start text-gray-300">
+                            <svg class="w-5 h-5 text-brand-orange mr-3 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            Street #23 alamgir road<br>shershah Karachi
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2">
+                    <form class="space-y-4" id="quote-form">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-1">Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg bg-black border border-white/10 focus:border-brand-orange outline-none text-white transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-1">Phone / WhatsApp</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg bg-black border border-white/10 focus:border-brand-orange outline-none text-white transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">Box Type</label>
+                            <select id="calc-type" class="w-full px-4 py-3 rounded-lg bg-black border border-white/10 focus:border-brand-orange outline-none text-white transition-colors appearance-none">
+                                <option value="corrugated">Corrugated Box</option>
+                                <option value="mailer">Mailer Box</option>
+                                <option value="diecut">Die Cut Carton</option>
+                                <option value="food">Food Packaging</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                            <div class="sm:col-span-3">
+                                <label class="block text-sm text-gray-400 mb-1">Dimensions in inches (L x W x H)</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <input type="number" id="calc-l" placeholder="L" min="1" class="w-full px-4 py-3 rounded-lg bg-black border border-white/10 focus:border-brand-orange outline-none text-white transition-colors">
+                                    <input type="number" id="calc-w" placeholder="W" min="1" class="w-full px-4 py-3 rounded-lg bg-black border border-white/10 focus:border-brand-orange outline-none text-white transition-colors">
+                                    <input type="number" id="calc-h" placeholder="H" min="1" class="w-full px-4 py-3 rounded-lg bg-black border border-white/10 focus:border-brand-orange outline-none text-white transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-1">Quantity</label>
+                                <input type="number" id="calc-qty" placeholder="500" min="50" class="w-full px-4 py-3 rounded-lg bg-black border border-white/10 focus:border-brand-orange outline-none text-white transition-colors">
+                            </div>
+                        </div>
+                        
+                        <!-- Live Estimate Display -->
+                        <div id="estimate-display" class="bg-gradient-to-r from-brand-card to-black rounded-xl p-5 border border-brand-orange/30 mt-4 flex flex-col md:flex-row justify-between items-center hidden shadow-[0_0_20px_rgba(255,122,0,0.1)]">
+                            <div class="mb-2 md:mb-0 text-center md:text-left">
+                                <p class="text-xs text-brand-orange uppercase tracking-widest font-bold">Estimated Cost</p>
+                                <p class="text-3xl font-black text-white mt-1" id="estimate-price">Rs 0</p>
+                            </div>
+                            <div class="text-center md:text-right">
+                                <p class="text-xs text-gray-400 uppercase tracking-wider">Per Unit Avg.</p>
+                                <p class="text-lg font-bold text-gray-200 mt-1" id="estimate-unit">Rs 0</p>
+                            </div>
+                        </div>
+
+                        <button type="button" id="calc-btn" class="w-full mt-4 px-6 py-4 rounded-lg bg-brand-orange text-black font-bold text-lg hover:bg-orange-600 transition-all shadow-lg hover:shadow-brand-orange/20">
+                            Calculate Estimate
+                        </button>
+                        <button type="button" id="submit-btn" class="w-full mt-4 px-6 py-4 rounded-lg bg-transparent border border-brand-orange text-brand-orange font-bold text-lg hover:bg-brand-orange hover:text-black transition-all hidden shadow-[0_0_15px_rgba(255,122,0,0.3)]">
+                            Request Exact Quote &rarr;
+                        </button>
+                    </form>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-black pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <a href="#" class="text-2xl font-extrabold tracking-tighter block mb-4">
+                        JUMANI<span class="text-brand-orange">.</span>
+                    </a>
+                    <p class="text-gray-400 max-w-sm mb-6">Premium custom packaging solutions engineered for ultimate protection and brand presentation.</p>
+                    <!-- Trust Elements -->
+                    <div class="flex flex-wrap gap-4 text-sm font-semibold text-gray-300">
+                        <div class="flex items-center bg-brand-card px-3 py-1.5 rounded-md border border-white/5">
+                            <svg class="w-4 h-4 text-brand-orange mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            ISO Certified
+                        </div>
+                        <div class="flex items-center bg-brand-card px-3 py-1.5 rounded-md border border-white/5">
+                            <svg class="w-4 h-4 text-brand-orange mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"></path></svg>
+                            500+ Clients
+                        </div>
+                        <div class="flex items-center bg-brand-card px-3 py-1.5 rounded-md border border-white/5">
+                            <svg class="w-4 h-4 text-brand-orange mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path></svg>
+                            5+ Years Exp.
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-white">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#products" class="hover:text-brand-orange transition-colors">Products</a></li>
+                        <li><a href="#why-us" class="hover:text-brand-orange transition-colors">Why Choose Us</a></li>
+                        <li><a href="#portfolio" class="hover:text-brand-orange transition-colors">Portfolio</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors flex items-center">Blog <span class="ml-2 text-xs bg-brand-orange text-black px-2 py-0.5 rounded font-bold">NEW</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-white">Resources</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center">Download Catalog PDF <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg></a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Box Size Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Business Hours: 9AM - 6PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
+                <p>&copy; 2026 Jumani Packaging. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Splash Screen Logic
+        window.addEventListener('load', () => {
+            // Keep the splash screen visible for at least 2.2 seconds for the full animation to play
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                if (splash) {
+                    splash.classList.add('splash-hidden');
+                    // Remove from DOM after flap transition finishes (1200ms)
+                    setTimeout(() => splash.remove(), 1200);
+                }
+            }, 2200);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Instant Calculator Logic
+        const calcInputs = ['calc-type', 'calc-l', 'calc-w', 'calc-h', 'calc-qty'];
+        calcInputs.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', calculatePrice);
+        });
+
+        const calcBtn = document.getElementById('calc-btn');
+        if (calcBtn) calcBtn.addEventListener('click', () => {
+            calculatePrice(true);
+        });
+
+        function calculatePrice(isButtonClick = false) {
+            const calcType = document.getElementById('calc-type');
+            const calcL = document.getElementById('calc-l');
+            const calcW = document.getElementById('calc-w');
+            const calcH = document.getElementById('calc-h');
+            const calcQty = document.getElementById('calc-qty');
+            
+            const l = parseFloat(calcL.value) || 0;
+            const w = parseFloat(calcW.value) || 0;
+            const h = parseFloat(calcH.value) || 0;
+            const qty = parseInt(calcQty.value) || 0;
+            
+            const estimateDisplay = document.getElementById('estimate-display');
+            const estimatePrice = document.getElementById('estimate-price');
+            const estimateUnit = document.getElementById('estimate-unit');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            // Only alert if they explicitly clicked the button and missed fields
+            if (isButtonClick === true && (l === 0 || w === 0 || h === 0 || qty < 50)) {
+                alert('Please enter valid dimensions (L, W, H) and a minimum quantity of 50 to get an estimate.');
+                return;
+            }
+            
+            // If fields are incomplete during normal typing, just hide display
+            if (l === 0 || w === 0 || h === 0 || qty < 50) {
+                estimateDisplay.classList.add('hidden');
+                submitBtn.classList.add('hidden');
+                if(calcBtn) calcBtn.classList.remove('hidden');
+                return;
+            }
+
+            // Simple pricing logic based on surface area
+            const surfaceArea = 2 * (l * w + w * h + h * l); // sq inches
+            let basePricePerSqInch = 0.42; // Corrugated
+            
+            switch (calcType.value) {
+                case 'mailer': basePricePerSqInch = 0.70; break;
+                case 'diecut': basePricePerSqInch = 0.56; break;
+                case 'food': basePricePerSqInch = 0.50; break;
+            }
+
+            let unitPrice = surfaceArea * basePricePerSqInch;
+            
+            // Apply arbitrary bulk discounts
+            if (qty >= 10000) unitPrice *= 0.6;
+            else if (qty >= 5000) unitPrice *= 0.7;
+            else if (qty >= 1000) unitPrice *= 0.8;
+            else if (qty >= 500) unitPrice *= 0.9;
+            
+            // Minimum box cost in PKR
+            if (unitPrice < 85) unitPrice = 85;
+
+            const totalPrice = unitPrice * qty;
+            const maxPrice = totalPrice * 1.15; // +15% range
+
+            // Update UI (formatting as whole numbers for PKR)
+            estimatePrice.innerText = 'Rs ' + Math.round(totalPrice).toLocaleString() + ' - Rs ' + Math.round(maxPrice).toLocaleString();
+            estimateUnit.innerText = 'Rs ' + Math.round(unitPrice).toLocaleString();
+            
+            estimateDisplay.classList.remove('hidden');
+            if(calcBtn) calcBtn.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
