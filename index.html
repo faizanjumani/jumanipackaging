@@ -92,28 +92,28 @@
             
             <!-- Concentric Packaging Hexagons -->
             <div class="absolute inset-0 flex items-center justify-center opacity-60">
-                <svg viewBox="0 0 200 200" class="absolute w-[200px] h-[200px] text-brand-orange animate-[spin_8s_linear_infinite]">
+                <svg viewBox="0 0 200 200" class="absolute w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] text-brand-orange animate-[spin_8s_linear_infinite]">
                     <polygon points="100,10 190,50 190,150 100,190 10,150 10,50" fill="none" stroke="currentColor" stroke-width="0.5" />
                 </svg>
-                <svg viewBox="0 0 200 200" class="absolute w-[400px] h-[400px] text-white/20 animate-[spin_12s_linear_infinite_reverse]">
+                <svg viewBox="0 0 200 200" class="absolute w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] text-white/20 animate-[spin_12s_linear_infinite_reverse]">
                     <polygon points="100,10 190,50 190,150 100,190 10,150 10,50" fill="none" stroke="currentColor" stroke-width="1" />
                 </svg>
-                <svg viewBox="0 0 200 200" class="absolute w-[700px] h-[700px] text-brand-orange/40 animate-[spin_16s_linear_infinite]">
+                <svg viewBox="0 0 200 200" class="absolute w-[500px] h-[500px] sm:w-[700px] sm:h-[700px] text-brand-orange/40 animate-[spin_16s_linear_infinite]">
                     <polygon points="100,10 190,50 190,150 100,190 10,150 10,50" fill="none" stroke="currentColor" stroke-width="1.5" />
                 </svg>
-                <svg viewBox="0 0 200 200" class="absolute w-[1100px] h-[1100px] text-white/10 animate-[spin_20s_linear_infinite_reverse]">
+                <svg viewBox="0 0 200 200" class="absolute w-[750px] h-[750px] sm:w-[1100px] sm:h-[1100px] text-white/10 animate-[spin_20s_linear_infinite_reverse]">
                     <polygon points="100,10 190,50 190,150 100,190 10,150 10,50" fill="none" stroke="currentColor" stroke-width="2" />
                 </svg>
-                 <svg viewBox="0 0 200 200" class="absolute w-[1600px] h-[1600px] text-brand-orange/10 animate-[spin_24s_linear_infinite]">
+                 <svg viewBox="0 0 200 200" class="absolute w-[1000px] h-[1000px] sm:w-[1600px] sm:h-[1600px] text-brand-orange/10 animate-[spin_24s_linear_infinite]">
                     <polygon points="100,10 190,50 190,150 100,190 10,150 10,50" fill="none" stroke="currentColor" stroke-width="3" />
                 </svg>
             </div>
 
             <!-- Brand Core -->
-            <div id="splash-core" class="relative z-10 flex flex-col items-center transition-all duration-[1s] ease-[cubic-bezier(0.7,0,0.1,1)]">
+            <div id="splash-core" class="relative z-10 flex flex-col items-center transition-all duration-[1s] ease-[cubic-bezier(0.7,0,0.1,1)] px-4">
                 <!-- Giant Text -->
                 <div class="relative">
-                    <h1 class="text-5xl md:text-7xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 tracking-tighter uppercase relative z-10 drop-shadow-2xl">
+                    <h1 class="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 tracking-tighter uppercase relative z-10 drop-shadow-2xl whitespace-nowrap">
                         JUMANI
                     </h1>
                     <!-- Core Glow -->
@@ -121,12 +121,12 @@
                 </div>
                 
                 <!-- Tagline -->
-                <div class="flex items-center gap-6 mt-6">
-                    <div class="w-16 h-[1px] bg-gradient-to-r from-transparent to-brand-orange"></div>
-                    <p class="text-white text-xs tracking-[1em] uppercase font-bold text-shadow-sm">
+                <div class="flex items-center gap-3 sm:gap-6 mt-4 sm:mt-6 w-full justify-center">
+                    <div class="flex-1 max-w-[40px] sm:max-w-[64px] h-[1px] bg-gradient-to-r from-transparent to-brand-orange shrink-0"></div>
+                    <p class="text-white text-[10px] sm:text-xs tracking-[0.5em] sm:tracking-[1em] uppercase font-bold text-shadow-sm whitespace-nowrap">
                         Dimensions
                     </p>
-                    <div class="w-16 h-[1px] bg-gradient-to-l from-transparent to-brand-orange"></div>
+                    <div class="flex-1 max-w-[40px] sm:max-w-[64px] h-[1px] bg-gradient-to-l from-transparent to-brand-orange shrink-0"></div>
                 </div>
             </div>
             
